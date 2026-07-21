@@ -37,7 +37,7 @@
 
     <header>
         <h1>Smart BPM Analytics (Enterprise Edition)</h1>
-        <div style="color: #94a3b8; font-size: 0.95rem;">مانیتورینگ هوشمند ۱۵ جدولی | نسخه نهایی</div>
+        <div style="color: #94a3b8; font-size: 0.95rem;">مانیتورینگ هوشمند ۱۵ جدولی | تولید خودکار دیاگرام BPMN</div>
     </header>
 
     <div class="container">
@@ -90,15 +90,7 @@
         const viewer = new BpmnJS({ container: '#canvas' });
         let mainChart = null, taskChart = null;
         let isApiLive = false;
-
-        // نقشه‌های BPMN اصلی
-        const bpmnXMLs = {
-            'proc_p2p': `<?xml version="1.0" encoding="UTF-8"?><bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn"><bpmn:process id="proc_p2p" isExecutable="false"><bpmn:startEvent id="StartEvent_1"/><bpmn:task id="task_submit_req" name="ثبت درخواست خرید"/><bpmn:task id="task_mgr_approve" name="تأیید مدیر واحد"/><bpmn:task id="task_finance_pay" name="پرداخت و تسویه مالی"/><bpmn:endEvent id="EndEvent_1"/><bpmn:sequenceFlow id="F1" sourceRef="StartEvent_1" targetRef="task_submit_req"/><bpmn:sequenceFlow id="F2" sourceRef="task_submit_req" targetRef="task_mgr_approve"/><bpmn:sequenceFlow id="F3" sourceRef="task_mgr_approve" targetRef="task_finance_pay"/><bpmn:sequenceFlow id="F4" sourceRef="task_finance_pay" targetRef="EndEvent_1"/></bpmn:process><bpmndi:BPMNDiagram id="BPMNDiagram_1"><bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="proc_p2p"><bpmndi:BPMNShape id="S1" bpmnElement="StartEvent_1"><dc:Bounds x="156" y="81" width="36" height="36"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="S2" bpmnElement="task_submit_req"><dc:Bounds x="240" y="59" width="100" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="S3" bpmnElement="task_mgr_approve"><dc:Bounds x="390" y="59" width="100" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="S4" bpmnElement="task_finance_pay"><dc:Bounds x="540" y="59" width="100" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="S5" bpmnElement="EndEvent_1"><dc:Bounds x="692" y="81" width="36" height="36"/></bpmndi:BPMNShape><bpmndi:BPMNEdge id="E1" bpmnElement="F1"><di:waypoint x="192" y="99"/><di:waypoint x="240" y="99"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="E2" bpmnElement="F2"><di:waypoint x="340" y="99"/><di:waypoint x="390" y="99"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="E3" bpmnElement="F3"><di:waypoint x="490" y="99"/><di:waypoint x="540" y="99"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="E4" bpmnElement="F4"><di:waypoint x="640" y="99"/><di:waypoint x="692" y="99"/></bpmndi:BPMNEdge></bpmndi:BPMNPlane></bpmndi:BPMNDiagram></bpmn:definitions>`,
-            'proc_o2c': `<?xml version="1.0" encoding="UTF-8"?><bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_2" targetNamespace="http://bpmn.io/schema/bpmn"><bpmn:process id="proc_o2c" isExecutable="false"><bpmn:startEvent id="StartEvent_2"/><bpmn:task id="o2c_create_order" name="ثبت سفارش مشتری"/><bpmn:task id="o2c_credit_check" name="اعتبارسنجی مالی"/><bpmn:task id="o2c_shipment" name="ارسال کالا"/><bpmn:task id="o2c_invoicing" name="صدور فاکتور"/><bpmn:endEvent id="EndEvent_2"/><bpmn:sequenceFlow id="F21" sourceRef="StartEvent_2" targetRef="o2c_create_order"/><bpmn:sequenceFlow id="F22" sourceRef="o2c_create_order" targetRef="o2c_credit_check"/><bpmn:sequenceFlow id="F23" sourceRef="o2c_credit_check" targetRef="o2c_shipment"/><bpmn:sequenceFlow id="F24" sourceRef="o2c_shipment" targetRef="o2c_invoicing"/><bpmn:sequenceFlow id="F25" sourceRef="o2c_invoicing" targetRef="EndEvent_2"/></bpmn:process><bpmndi:BPMNDiagram id="BPMNDiagram_2"><bpmndi:BPMNPlane id="BPMNPlane_2" bpmnElement="proc_o2c"><bpmndi:BPMNShape id="S21" bpmnElement="StartEvent_2"><dc:Bounds x="100" y="81" width="36" height="36"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="S22" bpmnElement="o2c_create_order"><dc:Bounds x="180" y="59" width="100" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="S23" bpmnElement="o2c_credit_check"><dc:Bounds x="310" y="59" width="100" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="S24" bpmnElement="o2c_shipment"><dc:Bounds x="440" y="59" width="100" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="S25" bpmnElement="o2c_invoicing"><dc:Bounds x="570" y="59" width="100" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="S26" bpmnElement="EndEvent_2"><dc:Bounds x="700" y="81" width="36" height="36"/></bpmndi:BPMNShape><bpmndi:BPMNEdge id="E21" bpmnElement="F21"><di:waypoint x="136" y="99"/><di:waypoint x="180" y="99"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="E22" bpmnElement="F22"><di:waypoint x="280" y="99"/><di:waypoint x="310" y="99"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="E23" bpmnElement="F23"><di:waypoint x="410" y="99"/><di:waypoint x="440" y="99"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="E24" bpmnElement="F24"><di:waypoint x="540" y="99"/><di:waypoint x="570" y="99"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="E25" bpmnElement="F25"><di:waypoint x="670" y="99"/><di:waypoint x="700" y="99"/></bpmndi:BPMNEdge></bpmndi:BPMNPlane></bpmndi:BPMNDiagram></bpmn:definitions>`,
-            'proc_crm': `<?xml version="1.0" encoding="UTF-8"?><bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_3" targetNamespace="http://bpmn.io/schema/bpmn"><bpmn:process id="proc_crm" isExecutable="false"><bpmn:startEvent id="StartEvent_3"/><bpmn:task id="crm_log_ticket" name="ثبت تیکت"/><bpmn:task id="crm_investigate" name="بررسی کارشناسی"/><bpmn:task id="crm_response" name="ارائه پاسخ"/><bpmn:endEvent id="EndEvent_3"/><bpmn:sequenceFlow id="F31" sourceRef="StartEvent_3" targetRef="crm_log_ticket"/><bpmn:sequenceFlow id="F32" sourceRef="crm_log_ticket" targetRef="crm_investigate"/><bpmn:sequenceFlow id="F33" sourceRef="crm_investigate" targetRef="crm_response"/><bpmn:sequenceFlow id="F34" sourceRef="crm_response" targetRef="EndEvent_3"/></bpmn:process><bpmndi:BPMNDiagram id="BPMNDiagram_3"><bpmndi:BPMNPlane id="BPMNPlane_3" bpmnElement="proc_crm"><bpmndi:BPMNShape id="S31" bpmnElement="StartEvent_3"><dc:Bounds x="156" y="81" width="36" height="36"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="S32" bpmnElement="crm_log_ticket"><dc:Bounds x="240" y="59" width="100" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="S33" bpmnElement="crm_investigate"><dc:Bounds x="390" y="59" width="100" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="S34" bpmnElement="crm_response"><dc:Bounds x="540" y="59" width="100" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="S35" bpmnElement="EndEvent_3"><dc:Bounds x="692" y="81" width="36" height="36"/></bpmndi:BPMNShape><bpmndi:BPMNEdge id="E31" bpmnElement="F31"><di:waypoint x="192" y="99"/><di:waypoint x="240" y="99"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="E32" bpmnElement="F32"><di:waypoint x="340" y="99"/><di:waypoint x="390" y="99"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="E33" bpmnElement="F33"><di:waypoint x="490" y="99"/><di:waypoint x="540" y="99"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="E34" bpmnElement="F34"><di:waypoint x="640" y="99"/><di:waypoint x="692" y="99"/></bpmndi:BPMNEdge></bpmndi:BPMNPlane></bpmndi:BPMNDiagram></bpmn:definitions>`
-        };
-        // نقشه پیش‌فرض برای ۱۷ فرایند دیگر که در دیتابیس ثبت شده‌اند
-        const defaultBPMN = `<?xml version="1.0" encoding="UTF-8"?><bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" id="Def_default" targetNamespace="http://bpmn.io/schema/bpmn"><bpmn:process id="proc_default"><bpmn:startEvent id="Start"/><bpmn:task id="Task_building" name="نقشه گرافیکی در دست طراحی"/><bpmn:endEvent id="End"/><bpmn:sequenceFlow id="F1" sourceRef="Start" targetRef="Task_building"/><bpmn:sequenceFlow id="F2" sourceRef="Task_building" targetRef="End"/></bpmn:process><bpmndi:BPMNDiagram id="BPMNDiagram_default"><bpmndi:BPMNPlane id="BPMNPlane_default" bpmnElement="proc_default"><bpmndi:BPMNShape id="S1" bpmnElement="Start"><dc:Bounds x="100" y="80" width="36" height="36"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="S2" bpmnElement="Task_building"><dc:Bounds x="200" y="58" width="150" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="S3" bpmnElement="End"><dc:Bounds x="420" y="80" width="36" height="36"/></bpmndi:BPMNShape></bpmndi:BPMNPlane></bpmndi:BPMNDiagram></bpmn:definitions>`;
+        let currentProcessTasks = [];
 
         window.onload = async () => {
             await initProcessDropdown();
@@ -120,7 +112,7 @@
                 isApiLive = true;
                 statusBadge.innerText = '🟢 متصل به دیتابیس (API زنده)';
             } catch (err) {
-                statusBadge.innerText = '🔴 حالت نمایشی (بدون دیتابیس)';
+                statusBadge.innerText = '🔴 حالت نمایشی (پشتیبان)';
                 statusBadge.style.color = '#fb7185';
                 const defaultProcs = [
                     { process_id: 'proc_p2p', process_name: 'فرایند تدارکات و خرید (P2P)' },
@@ -135,22 +127,73 @@
             }
         }
 
+        // تابع هوشمند برای تولید خودکار XML دیاگرام BPMN بر اساس تسک‌های موجود در دیتابیس
+        function generateDynamicBPMN(processId, tasks) {
+            if (!tasks || tasks.length === 0) {
+                tasks = [{ task_id: 'task_default', task_name: 'تعریف نشده در دیتابیس' }];
+            }
+
+            let shapes = `<bpmndi:BPMNShape id="S_start" bpmnElement="StartEvent_1"><dc:Bounds x="80" y="80" width="36" height="36"/></bpmndi:BPMNShape>`;
+            let edges = ``;
+            let processElements = `<bpmn:startEvent id="StartEvent_1"/>`;
+
+            let prevId = "StartEvent_1";
+            let prevX = 116;
+
+            tasks.forEach((t, idx) => {
+                let x = 180 + idx * 160;
+                let taskId = t.task_id;
+                let taskName = t.task_name;
+
+                processElements += `<bpmn:task id="${taskId}" name="${taskName}"/>`;
+                processElements += `<bpmn:sequenceFlow id="F_${idx}" sourceRef="${prevId}" targetRef="${taskId}"/>`;
+
+                shapes += `<bpmndi:BPMNShape id="S_${taskId}" bpmnElement="${taskId}"><dc:Bounds x="${x}" y="58" width="120" height="80"/></bpmndi:BPMNShape>`;
+                edges += `<bpmndi:BPMNEdge id="E_${idx}" bpmnElement="F_${idx}"><di:waypoint x="${prevX}" y="98"/><di:waypoint x="${x}" y="98"/></bpmndi:BPMNEdge>`;
+
+                prevId = taskId;
+                prevX = x + 120;
+            });
+
+            let endX = prevX + 40;
+            processElements += `<bpmn:endEvent id="EndEvent_1"/>`;
+            processElements += `<bpmn:sequenceFlow id="F_end" sourceRef="${prevId}" targetRef="EndEvent_1"/>`;
+
+            shapes += `<bpmndi:BPMNShape id="S_end" bpmnElement="EndEvent_1"><dc:Bounds x="${endX}" y="80" width="36" height="36"/></bpmndi:BPMNShape>`;
+            edges += `<bpmndi:BPMNEdge id="E_end" bpmnElement="F_end"><di:waypoint x="${prevX}" y="98"/><di:waypoint x="${endX}" y="98"/></bpmndi:BPMNEdge>`;
+
+            return `<?xml version="1.0" encoding="UTF-8"?>
+            <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Def_${processId}" targetNamespace="http://bpmn.io/schema/bpmn">
+              <bpmn:process id="${processId}" isExecutable="false">
+                ${processElements}
+              </bpmn:process>
+              <bpmndi:BPMNDiagram id="BPMNDiagram_${processId}">
+                <bpmndi:BPMNPlane id="BPMNPlane_${processId}" bpmnElement="${processId}">
+                  ${shapes}
+                  ${edges}
+                </bpmndi:BPMNPlane>
+              </bpmndi:BPMNDiagram>
+            </bpmn:definitions>`;
+        }
+
         async function loadProcess(processId) {
             document.getElementById('task-details-container').style.display = 'none';
-            // انتخاب نقشه متناظر یا نقشه پیش‌فرض
-            const xmlToLoad = bpmnXMLs[processId] || defaultBPMN;
-            await viewer.importXML(xmlToLoad);
+
+            // ۱. دریافت داده‌های تحلیلی از API
+            await renderMainChart(processId);
+
+            // ۲. تولید دیاگرام BPMN زنده بر اساس تسک‌های دیتابیس
+            const dynamicXml = generateDynamicBPMN(processId, currentProcessTasks);
+            await viewer.importXML(dynamicXml);
             viewer.get('canvas').zoom('fit-viewport');
 
             const eventBus = viewer.get('eventBus');
             eventBus.off('element.click');
             eventBus.on('element.click', (e) => {
-                if (e.element.type === 'bpmn:Task' && e.element.id !== 'Task_building') {
+                if (e.element.type === 'bpmn:Task') {
                     fetchTaskAnalytics(e.element.id);
                 }
             });
-
-            renderMainChart(processId);
         }
 
         async function renderMainChart(processId) {
@@ -161,8 +204,10 @@
                 tasks = data.data;
             } else {
                 // Mock fallback
-                if(processId === 'proc_p2p') tasks = [{task_name:'ثبت', target_sla_minutes:15, avg_wait_time_min:3, avg_processing_time_min:7}, {task_name:'تأیید', target_sla_minutes:120, avg_wait_time_min:439, avg_processing_time_min:135}, {task_name:'پرداخت', target_sla_minutes:60, avg_wait_time_min:12, avg_processing_time_min:62}];
+                tasks = [{task_id: 'task_submit_req', task_name:'ثبت درخواست خرید', target_sla_minutes:15, avg_wait_time_min:3.5, avg_processing_time_min:7.5, avg_total_duration_min:11.0}, {task_id: 'task_mgr_approve', task_name:'تأیید مدیر واحد', target_sla_minutes:120, avg_wait_time_min:439.0, avg_processing_time_min:135.0, avg_total_duration_min:574.0}, {task_id: 'task_finance_pay', task_name:'پرداخت و تسویه مالی', target_sla_minutes:60, avg_wait_time_min:12.5, avg_processing_time_min:62.5, avg_total_duration_min:75.0}];
             }
+
+            currentProcessTasks = tasks;
 
             const labels = tasks.map(t => t.task_name);
             const waitTimes = tasks.map(t => t.avg_wait_time_min);
@@ -187,16 +232,14 @@
         }
 
         async function fetchTaskAnalytics(taskId) {
-            let data = null;
-            if(isApiLive) {
+            let data = currentProcessTasks.find(t => t.task_id === taskId);
+
+            if(isApiLive && !data) {
                 const res = await fetch(`http://127.0.0.1:8000/api/analytics/tasks/${taskId}`);
                 if(res.ok) {
                     const result = await res.json();
                     data = result.data;
                 }
-            } else {
-                // Mock fallback for UI testing
-                data = { task_name: 'عملیات تستی', target_sla_minutes: 120, avg_wait_time_min: 439, avg_processing_time_min: 135, avg_total_duration_min: 574 };
             }
 
             if (!data) return;
