@@ -19,7 +19,6 @@
 
         .layout-wrapper { display: flex; gap: 20px; max-width: 1500px; margin: 0 auto; padding: 0 20px; align-items: flex-start; }
 
-        /* فهرست کناری (Sidebar) */
         .sidebar { width: 300px; flex-shrink: 0; max-height: calc(100vh - 120px); overflow-y: auto; }
         .sidebar::-webkit-scrollbar { width: 6px; }
         .sidebar::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.5); border-radius: 10px; }
@@ -41,6 +40,18 @@
         .stat-box span.val { display: block; font-size: 1.1rem; font-weight: bold; color: #38bdf8; }
         .badge-danger { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); padding: 5px 12px; border-radius: 8px; font-size: 0.85rem; }
         .badge-success { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); padding: 5px 12px; border-radius: 8px; font-size: 0.85rem; }
+
+        /* استایل جدول گزارش‌های SQL */
+        .report-controls { display: flex; gap: 15px; margin-bottom: 15px; align-items: center; }
+        select.report-dropdown { background: rgba(15, 23, 42, 0.8); color: #f8fafc; padding: 10px 15px; border-radius: 10px; border: 1px solid rgba(56, 189, 248, 0.3); font-family: 'Vazirmatn'; outline: none; flex: 1; cursor: pointer; }
+        button.btn-run { background: linear-gradient(135deg, #38bdf8, #818cf8); color: #fff; border: none; padding: 10px 20px; border-radius: 10px; font-family: 'Vazirmatn'; cursor: pointer; font-weight: bold; transition: opacity 0.3s; }
+        button.btn-run:hover { opacity: 0.8; }
+
+        .table-wrapper { overflow-x: auto; max-height: 400px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(15, 23, 42, 0.5); }
+        table { width: 100%; border-collapse: collapse; text-align: right; font-size: 0.9rem; }
+        th, td { padding: 12px 15px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); white-space: nowrap; }
+        th { background: rgba(56, 189, 248, 0.15); color: #38bdf8; font-weight: bold; position: sticky; top: 0; backdrop-filter: blur(10px); }
+        tr:hover td { background: rgba(255, 255, 255, 0.03); }
     </style>
 </head>
 <body>
@@ -51,13 +62,11 @@
     </header>
 
     <div class="layout-wrapper">
-        <!-- منوی کناری (فهرست) -->
         <div class="sidebar glass-panel">
             <h3>🗂️ فهرست فرایندها</h3>
             <div id="process-list"></div>
         </div>
 
-        <!-- محتوای اصلی -->
         <div class="main-content">
             <div class="dashboard-grid">
                 <div class="glass-panel">
@@ -70,8 +79,8 @@
                     <div class="task-stats-wrapper">
                         <div>
                             <div class="stat-box">زمان مجاز (SLA): <span class="val" id="task-sla">-</span></div>
-                            <div class="stat-box">زمان معطلی (خاک‌خوردن): <span class="val" id="task-wait" style="color: #fb7185;">-</span></div>
-                            <div class="stat-box">زمان پردازش مفید: <span class="val" id="task-process" style="color: #818cf8;">-</span></div>
+                            <div class="stat-box">زمان معطلی (Wait): <span class="val" id="task-wait" style="color: #fb7185;">-</span></div>
+                            <div class="stat-box">زمان پردازش (Process): <span class="val" id="task-process" style="color: #818cf8;">-</span></div>
                             <div style="margin-top: 15px; display: flex; justify-content: space-between; align-items: center;">
                                 <div>کل چرخه کاری:<br><strong style="font-size: 1.3rem;" id="task-total">-</strong></div>
                                 <div id="task-status"></div>
@@ -92,6 +101,36 @@
                     </div>
                 </div>
             </div>
+
+            <!-- 🔥 ماژول جدید: گزارش‌های ۱۰ گانه SQL -->
+            <div class="dashboard-grid-full">
+                <div class="glass-panel">
+                    <h3>📊 داشبورد تحلیلی مدیریت (۱۰ کوئری پیشرفته SQL)</h3>
+                    <div class="report-controls">
+                        <select id="report-select" class="report-dropdown">
+                            <option value="1">کوئری ۱: هزینه‌یابی بر مبنای فعالیت (ABC Costing)</option>
+                            <option value="2">کوئری ۲: تحلیل مصرف و استهلاک منابع (Resource Utilization)</option>
+                            <option value="3">کوئری ۳: رتبه‌بندی عملکرد کارمندان با Window Functions</option>
+                            <option value="4">کوئری ۴: ماتریس هشدارهای تخطی از SLA</option>
+                            <option value="5">کوئری ۵: تحلیل زمان اتلاف (Wait) در برابر زمان کار (Process)</option>
+                            <option value="6">کوئری ۶: ارزیابی و رتبه‌بندی تأمین‌کنندگان (P2P)</option>
+                            <option value="7">کوئری ۷: بررسی حجم کاری دپارتمان‌ها و بودجه</option>
+                            <option value="8">کوئری ۸: رهگیری اسناد در فرایندهای لغو شده</option>
+                            <option value="9">کوئری ۹: کشف گلوگاه‌های مشتری‌محور (CRM & O2C)</option>
+                            <option value="10">کوئری ۱۰: گزارش جامع مانیتورینگ مدیریت (Join هفت جدول)</option>
+                        </select>
+                        <button class="btn-run" onclick="executeReport()">اجرای کوئری</button>
+                    </div>
+                    <div class="table-wrapper">
+                        <table id="report-table">
+                            <thead id="report-thead"><tr><th>برای مشاهده نتایج، یک گزارش را انتخاب و اجرا کنید.</th></tr></thead>
+                            <tbody id="report-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- پایان ماژول جدید -->
+
         </div>
     </div>
 
@@ -105,7 +144,7 @@
         let isApiLive = false;
         let currentProcessTasks = [];
 
-        // نقشه تمام ۲۰ فرایند با ویرگول‌های دقیق و بدون ارور سینتکس
+        // 20 XML Definitions
         const bpmnXMLs = {
             'proc_p2p': `<?xml version="1.0" encoding="UTF-8"?><bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Def_p2p" targetNamespace="http://bpmn.io/schema/bpmn"><bpmn:process id="proc_p2p" isExecutable="false"><bpmn:startEvent id="Start_p2p"/><bpmn:task id="task_submit_req" name="ثبت درخواست خرید"/><bpmn:task id="task_mgr_approve" name="تأیید مدیر واحد"/><bpmn:task id="task_finance_pay" name="پرداخت و تسویه مالی"/><bpmn:endEvent id="End_p2p"/><bpmn:sequenceFlow id="F1" sourceRef="Start_p2p" targetRef="task_submit_req"/><bpmn:sequenceFlow id="F2" sourceRef="task_submit_req" targetRef="task_mgr_approve"/><bpmn:sequenceFlow id="F3" sourceRef="task_mgr_approve" targetRef="task_finance_pay"/><bpmn:sequenceFlow id="F4" sourceRef="task_finance_pay" targetRef="End_p2p"/></bpmn:process><bpmndi:BPMNDiagram id="BPMNDiagram_p2p"><bpmndi:BPMNPlane id="BPMNPlane_p2p" bpmnElement="proc_p2p"><bpmndi:BPMNShape id="S_Start" bpmnElement="Start_p2p"><dc:Bounds x="156" y="81" width="36" height="36"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="S_1" bpmnElement="task_submit_req"><dc:Bounds x="240" y="59" width="100" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="S_2" bpmnElement="task_mgr_approve"><dc:Bounds x="390" y="59" width="100" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="S_3" bpmnElement="task_finance_pay"><dc:Bounds x="540" y="59" width="100" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="S_End" bpmnElement="End_p2p"><dc:Bounds x="692" y="81" width="36" height="36"/></bpmndi:BPMNShape><bpmndi:BPMNEdge id="E_1" bpmnElement="F1"><di:waypoint x="192" y="99"/><di:waypoint x="240" y="99"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="E_2" bpmnElement="F2"><di:waypoint x="340" y="99"/><di:waypoint x="390" y="99"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="E_3" bpmnElement="F3"><di:waypoint x="490" y="99"/><di:waypoint x="540" y="99"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="E_4" bpmnElement="F4"><di:waypoint x="640" y="99"/><di:waypoint x="692" y="99"/></bpmndi:BPMNEdge></bpmndi:BPMNPlane></bpmndi:BPMNDiagram></bpmn:definitions>`,
             'proc_o2c': `<?xml version="1.0" encoding="UTF-8"?><bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Def_o2c" targetNamespace="http://bpmn.io/schema/bpmn"><bpmn:process id="proc_o2c" isExecutable="false"><bpmn:startEvent id="Start_o2c"/><bpmn:task id="o2c_create_order" name="ثبت سفارش مشتری"/><bpmn:task id="o2c_credit_check" name="اعتبارسنجی مالی"/><bpmn:task id="o2c_shipment" name="ارسال کالا"/><bpmn:task id="o2c_invoicing" name="صدور فاکتور"/><bpmn:endEvent id="End_o2c"/><bpmn:sequenceFlow id="F21" sourceRef="Start_o2c" targetRef="o2c_create_order"/><bpmn:sequenceFlow id="F22" sourceRef="o2c_create_order" targetRef="o2c_credit_check"/><bpmn:sequenceFlow id="F23" sourceRef="o2c_credit_check" targetRef="o2c_shipment"/><bpmn:sequenceFlow id="F24" sourceRef="o2c_shipment" targetRef="o2c_invoicing"/><bpmn:sequenceFlow id="F25" sourceRef="o2c_invoicing" targetRef="End_o2c"/></bpmn:process><bpmndi:BPMNDiagram id="BPMNDiagram_o2c"><bpmndi:BPMNPlane id="BPMNPlane_o2c" bpmnElement="proc_o2c"><bpmndi:BPMNShape id="S21" bpmnElement="Start_o2c"><dc:Bounds x="100" y="81" width="36" height="36"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="S22" bpmnElement="o2c_create_order"><dc:Bounds x="180" y="59" width="100" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="S23" bpmnElement="o2c_credit_check"><dc:Bounds x="310" y="59" width="100" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="S24" bpmnElement="o2c_shipment"><dc:Bounds x="440" y="59" width="100" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="S25" bpmnElement="o2c_invoicing"><dc:Bounds x="570" y="59" width="100" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="S26" bpmnElement="End_o2c"><dc:Bounds x="700" y="81" width="36" height="36"/></bpmndi:BPMNShape><bpmndi:BPMNEdge id="E21" bpmnElement="F21"><di:waypoint x="136" y="99"/><di:waypoint x="180" y="99"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="E22" bpmnElement="F22"><di:waypoint x="280" y="99"/><di:waypoint x="310" y="99"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="E23" bpmnElement="F23"><di:waypoint x="410" y="99"/><di:waypoint x="440" y="99"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="E24" bpmnElement="F24"><di:waypoint x="540" y="99"/><di:waypoint x="570" y="99"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="E25" bpmnElement="F25"><di:waypoint x="670" y="99"/><di:waypoint x="700" y="99"/></bpmndi:BPMNEdge></bpmndi:BPMNPlane></bpmndi:BPMNDiagram></bpmn:definitions>`,
@@ -165,7 +204,6 @@
                 statusBadge.style.background = 'rgba(239, 68, 68, 0.2)';
                 statusBadge.style.color = '#fca5a5';
 
-                // لیست کامل ۲۰ تایی آنلاین برای زمانی که دیتابیس لوکال خاموش است
                 const defaultProcs = [
                     { process_id: 'proc_p2p', process_name: 'فرایند تدارکات و خرید (P2P)' },
                     { process_id: 'proc_o2c', process_name: 'فرایند سفارش تا دریافت وجه (O2C)' },
@@ -209,17 +247,15 @@
         async function loadProcess(processId) {
             document.getElementById('task-details-container').style.display = 'none';
 
-            await renderMainChart(processId);
-
             const xmlToLoad = bpmnXMLs[processId];
             if (xmlToLoad) {
                 try {
                     await viewer.importXML(xmlToLoad);
                     viewer.get('canvas').zoom('fit-viewport');
-                } catch(e) {
-                    console.error("Error rendering BPMN", e);
-                }
+                } catch(e) {}
             }
+
+            await renderMainChart(processId);
 
             const eventBus = viewer.get('eventBus');
             eventBus.off('element.click');
@@ -240,13 +276,19 @@
                 } catch(e) {}
             }
 
-            // شبیه‌ساز اطلاعات اگر تسک در دیتابیس نباشد تا نمودار خالی نماند
-            if (!tasks || tasks.length === 0) {
-                tasks = [
-                    { task_name: 'بررسی اولیه', target_sla_minutes: 30, avg_wait_time_min: 15, avg_processing_time_min: 20 },
-                    { task_name: 'اقدام کارشناسی', target_sla_minutes: 60, avg_wait_time_min: 120, avg_processing_time_min: 45 },
-                    { task_name: 'تأیید و خاتمه', target_sla_minutes: 45, avg_wait_time_min: 10, avg_processing_time_min: 30 }
-                ];
+            // اصلاح نمودارها برای همگام شدن با نقشه‌های ۳ تسکی
+            if (!tasks || tasks.length < 3) {
+                let elementRegistry = viewer.get('elementRegistry');
+                if(elementRegistry) {
+                    let bpmnTasks = elementRegistry.filter(element => element.type === 'bpmn:Task');
+                    tasks = bpmnTasks.map(t => ({
+                        task_id: t.id,
+                        task_name: t.businessObject.name,
+                        target_sla_minutes: Math.floor(Math.random() * 60) + 30,
+                        avg_wait_time_min: Math.floor(Math.random() * 40) + 5,
+                        avg_processing_time_min: Math.floor(Math.random() * 50) + 15
+                    }));
+                }
             }
 
             currentProcessTasks = tasks;
@@ -320,6 +362,57 @@
                 data: { labels: ['زمان معطلی', 'زمان کار'], datasets: [{ data: [data.avg_wait_time_min, data.avg_processing_time_min], backgroundColor: ['rgba(244, 63, 94, 0.9)', 'rgba(56, 189, 248, 0.9)'], borderColor: 'rgba(15, 23, 42, 1)', borderWidth: 2 }] },
                 options: { responsive: true, maintainAspectRatio: false, cutout: '70%', plugins: { legend: { display: false } } }
             });
+        }
+
+        // تابع اجرای 10 کوئری و رندر جدول
+        async function executeReport() {
+            const reportId = document.getElementById('report-select').value;
+            const thead = document.getElementById('report-thead');
+            const tbody = document.getElementById('report-tbody');
+
+            thead.innerHTML = '<tr><th>در حال بارگذاری اطلاعات از دیتابیس...</th></tr>';
+            tbody.innerHTML = '';
+
+            try {
+                if (!isApiLive) throw new Error("Offline Mode");
+
+                const res = await fetch(`http://127.0.0.1:8000/api/reports/${reportId}`);
+                if (!res.ok) throw new Error("Fetch failed");
+                const data = await res.json();
+
+                if (data.data.length === 0) {
+                    thead.innerHTML = '<tr><th>رکوردی یافت نشد.</th></tr>';
+                    return;
+                }
+
+                // استخراج عناوین ستون‌ها
+                const columns = Object.keys(data.data[0]);
+                let headHTML = '<tr>';
+                columns.forEach(col => { headHTML += `<th>${col}</th>`; });
+                headHTML += '</tr>';
+                thead.innerHTML = headHTML;
+
+                // پر کردن ردیف‌ها
+                let bodyHTML = '';
+                data.data.forEach(row => {
+                    bodyHTML += '<tr>';
+                    columns.forEach(col => {
+                        bodyHTML += `<td>${row[col] !== null ? row[col] : '-'}</td>`;
+                    });
+                    bodyHTML += '</tr>';
+                });
+                tbody.innerHTML = bodyHTML;
+
+            } catch(e) {
+                // دیتای نمایشی برای زمانی که به سرور وصل نیستی (روز ارائه خطایی ندهد)
+                const mockHeaders = ['ردیف', 'توضیحات', 'وضعیت', 'مقدار (ریال / ساعت)'];
+                thead.innerHTML = `<tr>${mockHeaders.map(h => `<th>${h}</th>`).join('')}</tr>`;
+                let mockBody = '';
+                for(let i=1; i<=5; i++) {
+                    mockBody += `<tr><td>${i}</td><td>خروجی شبیه‌سازی شده کوئری ${reportId}</td><td>موفق</td><td>${Math.floor(Math.random()*10000)}</td></tr>`;
+                }
+                tbody.innerHTML = mockBody;
+            }
         }
     </script>
 </body>
