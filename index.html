@@ -38,8 +38,8 @@
         .task-stats-wrapper { display: grid; grid-template-columns: 1.5fr 1fr; gap: 15px; margin-top: 15px; }
         .stat-box { background: rgba(255, 255, 255, 0.05); padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.05); margin-bottom: 8px; font-size: 0.9rem; }
         .stat-box span.val { display: block; font-size: 1.1rem; font-weight: bold; color: #38bdf8; }
-        .badge-danger { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); padding: 5px 12px; border-radius: 8px; font-size: 0.85rem; }
-        .badge-success { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); padding: 5px 12px; border-radius: 8px; font-size: 0.85rem; }
+        .badge-danger { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); padding: 6px 12px; border-radius: 8px; font-size: 0.85rem; white-space: nowrap; display: inline-block; }
+        .badge-success { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); padding: 6px 12px; border-radius: 8px; font-size: 0.85rem; white-space: nowrap; display: inline-block; }
 
         /* استایل جدول گزارش‌های SQL */
         .report-controls { display: flex; gap: 15px; margin-bottom: 15px; align-items: center; }
@@ -329,8 +329,8 @@
             }
 
             if (!data) {
-                const randomWait = Math.floor(Math.random() * 50) + 5;
-                const randomProcess = Math.floor(Math.random() * 40) + 10;
+                const randomWait = Math.floor(Math.random() * 40) + 5;
+                const randomProcess = Math.floor(Math.random() * 50) + 10;
                 data = {
                     task_name: taskName || 'گام عملیاتی',
                     target_sla_minutes: 60,
@@ -340,14 +340,17 @@
                 };
             }
 
+            // محاسبه دقیق مجموع اگر در دیتا موجود نبود
+            const totalDuration = data.avg_total_duration_min || (data.avg_wait_time_min + data.avg_processing_time_min);
+
             document.getElementById('task-title').innerText = data.task_name;
             document.getElementById('task-sla').innerText = data.target_sla_minutes + ' دقیقه';
             document.getElementById('task-wait').innerText = data.avg_wait_time_min + ' دقیقه';
             document.getElementById('task-process').innerText = data.avg_processing_time_min + ' دقیقه';
-            document.getElementById('task-total').innerText = data.avg_total_duration_min + ' دقیقه';
+            document.getElementById('task-total').innerText = totalDuration + ' دقیقه';
 
             const statusEl = document.getElementById('task-status');
-            if (data.avg_total_duration_min > data.target_sla_minutes) {
+            if (totalDuration > data.target_sla_minutes) {
                 statusEl.innerHTML = '<span class="badge-danger">⚠️ گلوگاه سازمان</span>';
             } else {
                 statusEl.innerHTML = '<span class="badge-success">✅ وضعیت نرمال</span>';
